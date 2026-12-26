@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>من اياد للاستاذه ريماس</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-1: #16070d;
+      --bg-2: #2d0d1a;
+      --bg-3: #4d132b;
+      --rose: #ff4d79;
+      --rose-soft: #ff9ebb;
+      --gold: #ffd6a5;
+      --text: #fff5f8;
+      --glass: rgba(66, 18, 36, 0.78);
+      --border: rgba(255, 182, 205, 0.3);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      font-family: 'Cairo', sans-serif;
+      color: var(--text);
+      background:
+        linear-gradient(145deg, rgba(22, 7, 13, 0.52), rgba(45, 13, 26, 0.48) 55%, rgba(77, 19, 43, 0.55)),
+        url('1e42577f55e6cdb651b8629d2dc329c1.jpg') center / cover no-repeat fixed,
+        linear-gradient(145deg, var(--bg-1), var(--bg-2) 55%, var(--bg-3));
+      overflow: hidden;
+      position: relative;
+    }
+
+    .hearts {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .heart {
+      position: absolute;
+      bottom: -40px;
+      color: rgba(255, 77, 121, 0.55);
+      animation: floatUp linear infinite;
+      user-select: none;
+      filter: drop-shadow(0 0 8px rgba(255, 77, 121, 0.45));
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) translateX(0) scale(0.8) rotate(0deg);
+        opacity: 0;
+      }
+      15% {
+        opacity: 0.92;
+      }
+      85% {
+        opacity: 0.75;
+      }
+      100% {
+        transform: translateY(-115vh) translateX(28px) scale(1.25) rotate(18deg);
+        opacity: 0;
+      }
+    }
+
+    .card {
+      position: relative;
+      z-index: 1;
+      width: min(640px, 100%);
+      padding: 44px 32px 40px;
+      border-radius: 28px;
+      background: var(--glass);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow:
+        0 25px 70px rgba(0, 0, 0, 0.55),
+        inset 0 0 40px rgba(255, 77, 121, 0.14);
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      color: var(--gold);
+      background: rgba(255, 214, 165, 0.14);
+      border: 1px solid rgba(255, 214, 165, 0.3);
+      margin-bottom: 24px;
+    }
+
+    .message {
+      font-size: clamp(1.15rem, 2.7vw, 1.48rem);
+      line-height: 2.05;
+      font-weight: 600;
+      color: var(--text);
+      text-shadow: 0 2px 16px rgba(0, 0, 0, 0.45);
+    }
+
+    .divider {
+      width: 140px;
+      height: 1px;
+      margin: 28px auto 22px;
+      background: linear-gradient(90deg, transparent, var(--rose-soft), transparent);
+    }
+
+    .love-big {
+      font-family: 'Amiri', serif;
+      font-style: italic;
+      font-weight: 700;
+      font-size: clamp(3.3rem, 11vw, 5.6rem);
+      line-height: 1.15;
+      letter-spacing: 0.5px;
+      background: linear-gradient(135deg, #fff0f5 0%, #ff85ad 45%, #ff2e63 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 8px 28px rgba(255, 46, 99, 0.55));
+      animation: pulseLove 2.6s ease-in-out infinite;
+    }
+
+    @keyframes pulseLove {
+      0%, 100% {
+        transform: scale(1);
+      }
+      50% {
+        transform: scale(1.045);
+      }
+    }
+
+    .sub-heart {
+      margin-top: 10px;
+      font-size: 1.5rem;
+      color: var(--rose);
+      opacity: 0.95;
+    }
+  </style>
+</head>
+<body>
+  <div class="hearts" id="hearts"></div>
+
+  <main class="card">
+    <div class="badge">من اياد للاستاذه ريماس 💌</div>
+
+    <p class="message">
+      بس بقى عشان أنا زهقت منك، عايزك تظبطي كده ولما يبقى عندك حاجة قوليلي ومتختفيش فجأة، وقبل ما تنامي قوليلي عشان ربنا يكرمنا كده.. ماشي يا حجة إنتي؟
+    </p>
+
+    <div class="divider"></div>
+
+    <div class="love-big">بموت فيكي</div>
+    <div class="sub-heart">♥ ♥ ♥</div>
+  </main>
+
+  <script>
+    const heartsContainer = document.getElementById('hearts');
+    const symbols = ['♥', '♡', '❤', '❥'];
+
+    for (let i = 0; i < 24; i++) {
+      const heart = document.createElement('span');
+      heart.className = 'heart';
+      heart.textContent = symbols[i % symbols.length];
+      heart.style.left = `${Math.random() * 100}%`;
+      heart.style.fontSize = `${14 + Math.random() * 22}px`;
+      heart.style.animationDuration = `${7 + Math.random() * 9}s`;
+      heart.style.animationDelay = `${-Math.random() * 12}s`;
+      heartsContainer.appendChild(heart);
+    }
+  </script>
+</body>
+</html>
